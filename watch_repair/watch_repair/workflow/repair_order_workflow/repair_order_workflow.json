@@ -1,0 +1,155 @@
+{
+ "actions": [],
+ "creation": "2023-01-01 00:00:00.000000",
+ "doctype": "Workflow",
+ "document_type": "Repair Order",
+ "is_active": 1,
+ "modified": "2023-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Repair Order Workflow",
+ "override_status": 0,
+ "owner": "Administrator",
+ "send_email_alert": 0,
+ "states": [
+  {
+   "doc_status": 0,
+   "is_optional_state": 0,
+   "state": "Draft",
+   "update_field": "status",
+   "update_value": "Draft"
+  },
+  {
+   "doc_status": 0,
+   "is_optional_state": 0,
+   "state": "Diagnosing",
+   "update_field": "status",
+   "update_value": "Diagnosing"
+  },
+  {
+   "doc_status": 0,
+   "is_optional_state": 0,
+   "state": "Awaiting Approval",
+   "update_field": "status",
+   "update_value": "Awaiting Approval"
+  },
+  {
+   "doc_status": 0,
+   "is_optional_state": 0,
+   "state": "Approved",
+   "update_field": "status",
+   "update_value": "Approved"
+  },
+  {
+   "doc_status": 0,
+   "is_optional_state": 0,
+   "state": "In Progress",
+   "update_field": "status",
+   "update_value": "In Progress"
+  },
+  {
+   "doc_status": 0,
+   "is_optional_state": 0,
+   "state": "Ready",
+   "update_field": "status",
+   "update_value": "Ready"
+  },
+  {
+   "doc_status": 1,
+   "is_optional_state": 0,
+   "state": "Completed",
+   "update_field": "status",
+   "update_value": "Completed"
+  },
+  {
+   "doc_status": 2,
+   "is_optional_state": 0,
+   "state": "Cancelled",
+   "update_field": "status",
+   "update_value": "Cancelled"
+  }
+ ],
+ "transitions": [
+  {
+   "action": "Start Diagnosis",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Diagnosing",
+   "state": "Draft"
+  },
+  {
+   "action": "Submit for Approval",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Awaiting Approval",
+   "state": "Diagnosing"
+  },
+  {
+   "action": "Approve",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Approved",
+   "state": "Awaiting Approval"
+  },
+  {
+   "action": "Reject",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Diagnosing",
+   "state": "Awaiting Approval"
+  },
+  {
+   "action": "Start Repair",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "In Progress",
+   "state": "Approved"
+  },
+  {
+   "action": "Mark as Ready",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Ready",
+   "state": "In Progress"
+  },
+  {
+   "action": "Complete",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Completed",
+   "state": "Ready"
+  },
+  {
+   "action": "Cancel",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Cancelled",
+   "state": "Draft"
+  },
+  {
+   "action": "Cancel",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Cancelled",
+   "state": "Diagnosing"
+  },
+  {
+   "action": "Cancel",
+   "allow_self_approval": 1,
+   "allowed": "System Manager",
+   "condition": "",
+   "next_state": "Cancelled",
+   "state": "Awaiting Approval"
+  }
+ ],
+ "workflow_name": "Repair Order Workflow",
+ "workflow_state_field": "workflow_state"
+}

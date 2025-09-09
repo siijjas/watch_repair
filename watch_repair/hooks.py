@@ -26,7 +26,7 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/watch_repair/css/watch_repair.css"
-# app_include_js = "/assets/watch_repair/js/watch_repair.js"
+app_include_js = "/assets/watch_repair/js/watch_repair.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/watch_repair/css/watch_repair.css"
@@ -43,7 +43,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Repair Order" : "public/js/repair_order.js"}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -98,6 +98,30 @@ app_license = "mit"
 
 # before_app_install = "watch_repair.utils.before_app_install"
 # after_app_install = "watch_repair.utils.after_app_install"
+
+# Fixtures
+# --------
+fixtures = [
+    {"dt": "Workflow", "filters": [["name", "in", ["Repair Order Workflow"]]]},
+    {"dt": "Print Format", "filters": [["name", "in", ["Repair Order Quotation"]]]}
+]
+
+# DocType JS
+doctype_js = {
+    "Repair Order": "public/js/repair_order.js"
+}
+
+# Custom Fields
+# ------------
+# Add custom fields to existing DocTypes
+doc_events = {
+    "Stock Entry": {
+        "validate": "watch_repair.watch_repair.doctype.repair_log.repair_log.validate_stock_entry"
+    },
+    "Sales Invoice": {
+        "validate": "watch_repair.watch_repair.doctype.repair_order.repair_order.validate_sales_invoice"
+    }
+}
 
 # Integration Cleanup
 # -------------------

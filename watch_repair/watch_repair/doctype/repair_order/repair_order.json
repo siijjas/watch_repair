@@ -1,0 +1,172 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:REP-{####}",
+ "creation": "2023-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer_section",
+  "customer",
+  "mobile_number",
+  "customer_name",
+  "watch_section",
+  "watch_brand",
+  "watch_model",
+  "watch",
+  "watch_name",
+  "watch_details",
+  "status_section",
+  "status",
+  "technician_assigned",
+  "problem_section",
+  "reported_problem",
+  "technician_notes",
+  "estimate_section",
+  "repair_estimate_items",
+  "total_estimate_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Information"
+  },
+    {
+     "fieldname": "customer",
+     "fieldtype": "Link",
+     "label": "Customer",
+     "options": "Customer",
+     "reqd": 1
+    },
+    {
+     "fieldname": "mobile_number",
+     "fieldtype": "Data",
+     "label": "Mobile Number",
+     "reqd": 0
+    },
+    {
+     "fetch_from": "customer.customer_name",
+     "fieldname": "customer_name",
+     "fieldtype": "Data",
+     "label": "Customer Name",
+     "read_only": 1
+    },
+  {
+   "fieldname": "watch_section",
+   "fieldtype": "Section Break",
+   "label": "Watch Information"
+  },
+    {
+     "fieldname": "watch_brand",
+     "fieldtype": "Link",
+     "label": "Watch Brand",
+     "options": "Watch Brand",
+     "reqd": 1
+    },
+    {
+     "fieldname": "watch_model",
+     "fieldtype": "Link",
+     "label": "Watch Model",
+     "options": "Watch Model",
+     "reqd": 1
+    },
+    {
+     "fieldname": "watch",
+     "fieldtype": "Link",
+     "label": "Watch",
+     "options": "Watch Master",
+     "reqd": 1,
+     "read_only": 1
+    },
+    {
+     "fieldname": "watch_name",
+     "fieldtype": "Data",
+     "label": "Watch Name",
+     "read_only": 1
+    },
+    {
+     "fieldname": "watch_details",
+     "fieldtype": "Small Text",
+     "label": "Watch Details",
+     "read_only": 1
+    },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nDiagnosing\nAwaiting Approval\nApproved\nIn Progress\nReady\nCompleted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "technician_assigned",
+   "fieldtype": "Link",
+   "label": "Technician Assigned",
+   "options": "User"
+  },
+  {
+   "fieldname": "problem_section",
+   "fieldtype": "Section Break",
+   "label": "Problem & Diagnosis"
+  },
+  {
+   "fieldname": "reported_problem",
+   "fieldtype": "Text Editor",
+   "label": "Reported Problem",
+   "reqd": 1
+  },
+  {
+   "fieldname": "technician_notes",
+   "fieldtype": "Text Editor",
+   "label": "Technician Notes / Diagnosis"
+  },
+  {
+   "fieldname": "estimate_section",
+   "fieldtype": "Section Break",
+   "label": "Repair Estimate"
+  },
+  {
+   "fieldname": "repair_estimate_items",
+   "fieldtype": "Table",
+   "label": "Repair Estimate Items",
+   "options": "Repair Estimate Item"
+  },
+  {
+   "fieldname": "total_estimate_amount",
+   "fieldtype": "Currency",
+   "label": "Total Estimate Amount",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2023-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Watch Repair",
+ "name": "Repair Order",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

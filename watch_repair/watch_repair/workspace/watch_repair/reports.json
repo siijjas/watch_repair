@@ -1,0 +1,62 @@
+{
+ "charts": [],
+ "content": [
+  {
+   "type": "header",
+   "data": {
+    "text": "Reports",
+    "level": 3
+   }
+  },
+  {
+   "type": "paragraph",
+   "data": {
+    "text": "View reports for watch repair operations."
+   }
+  }
+ ],
+ "creation": "2023-06-01 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "report",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Reports",
+ "links": [
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Repair Orders by Status",
+   "link_count": 0,
+   "link_to": "Repair Order",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Repair Logs by Technician",
+   "link_count": 0,
+   "link_to": "Repair Log",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2023-06-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Watch Repair",
+ "name": "Reports",
+ "owner": "Administrator",
+ "parent_page": "Watch Repair",
+ "public": 1,
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 3.0,
+ "title": "Reports"
+}

@@ -1,0 +1,176 @@
+{
+ "charts": [],
+ "content": [
+  {
+   "type": "header",
+   "data": {
+    "text": "Watch Repair Management",
+    "level": 1
+   }
+  },
+  {
+   "type": "paragraph",
+   "data": {
+    "text": "Manage watch repair operations, track repair orders, and generate invoices."
+   }
+  },
+  {
+   "type": "shortcut",
+   "data": {
+    "shortcut_name": "Repair Order",
+    "col": 3
+   }
+  },
+  {
+   "type": "shortcut",
+   "data": {
+    "shortcut_name": "Repair Log",
+    "col": 3
+   }
+  },
+  {
+   "type": "spacer",
+   "data": {
+    "col": 12
+   }
+  },
+  {
+   "type": "card",
+   "data": {
+    "card_name": "Repair Operations",
+    "col": 4
+   }
+  },
+  {
+   "type": "card",
+   "data": {
+    "card_name": "Reports",
+    "col": 4
+   }
+  },
+  {
+   "type": "card",
+   "data": {
+    "card_name": "Settings",
+    "col": 4
+   }
+  }
+ ],
+ "creation": "2023-06-01 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "watch",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Watch Repair",
+ "links": [
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Repair Order",
+   "link_count": 0,
+   "link_to": "Repair Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "parent": "Repair Operations"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Repair Log",
+   "link_count": 0,
+   "link_to": "Repair Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "parent": "Repair Operations"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Repair Orders by Status",
+   "link_count": 0,
+   "link_to": "Repair Order",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "parent": "Reports"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Repair Logs by Technician",
+   "link_count": 0,
+   "link_to": "Repair Log",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link",
+   "parent": "Reports"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Workflow",
+   "link_count": 0,
+   "link_to": "Workflow",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "parent": "Settings"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Print Format",
+   "link_count": 0,
+   "link_to": "Print Format",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link",
+   "parent": "Settings"
+  }
+ ],
+ "modified": "2023-06-01 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Watch Repair",
+ "name": "Watch Repair",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [],
+ "sequence_id": 1.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Repair Order",
+   "link_to": "Repair Order",
+   "stats_filter": "{}",
+   "type": "DocType",
+   "shortcut_name": "Repair Order"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Repair Log",
+   "link_to": "Repair Log",
+   "stats_filter": "{}",
+   "type": "DocType",
+   "shortcut_name": "Repair Log"
+  }
+ ],
+ "title": "Watch Repair"
+}
