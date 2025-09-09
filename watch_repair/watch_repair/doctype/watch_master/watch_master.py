@@ -5,7 +5,7 @@ class WatchMaster(Document):
     def before_save(self):
         if self.watch_brand and self.watch_model:
             watch_brand_name = frappe.db.get_value("Watch Brand", self.watch_brand, "watch_brand")
-            watch_model_name = frappe.db.get_value("Watch Model", self.watch_model, "watch_model")
+            watch_model_name = frappe.db.get_value("Watch Model", self.watch_model, "model_name")
             self.full_name = f"{watch_brand_name} {watch_model_name}"
 
     def validate(self):

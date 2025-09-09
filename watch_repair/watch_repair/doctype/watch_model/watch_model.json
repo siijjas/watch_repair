@@ -2,18 +2,20 @@
   "doctype": "DocType",
   "name": "Watch Model",
   "module": "Watch Repair",
+  "autoname": "field:model_name",
+  "title_field": "model_name",
   "fields": [
+    {
+      "fieldname": "watch_brand",
+      "fieldtype": "Link",
+      "label": "Watch Brand",
+      "options": "Watch Brand",
+      "reqd": 1
+    },
     {
       "fieldname": "model_name",
       "fieldtype": "Data",
       "label": "Model Name",
-      "reqd": 1
-    },
-    {
-      "fieldname": "brand",
-      "fieldtype": "Link",
-      "label": "Brand",
-      "options": "Watch Brand",
       "reqd": 1
     },
     {

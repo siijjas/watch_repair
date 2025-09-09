@@ -1,4 +1,43 @@
 frappe.ui.form.on('Repair Order', {
+    before_save: function(frm) {
+        // Ensure 'watch' is set if both brand and model are selected
+        if (!frm.doc.watch && frm.doc.watch_brand && frm.doc.watch_model) {
+            frappe.call({
+                method: 'frappe.client.get_list',
+                args: {
+                    doctype: 'Watch Master',
+                    filters: {
+                        watch_brand: frm.doc.watch_brand,
+                        watch_model: frm.doc.watch_model
+                    },
+                    fields: ['name', 'full_name']
+                },
+                callback: function(r) {
+                    if (r.message && r.message.length > 0) {
+                        frm.set_value('watch', r.message[0].name);
+                        frm.set_value('watch_name', r.message[0].full_name || r.message[0].name);
+                    } else {
+                        frappe.call({
+                            method: 'frappe.client.insert',
+                            args: {
+                                doc: {
+                                    doctype: 'Watch Master',
+                                    watch_brand: frm.doc.watch_brand,
+                                    watch_model: frm.doc.watch_model
+                                }
+                            },
+                            callback: function(r) {
+                                if (r.message) {
+                                    frm.set_value('watch', r.message.name);
+                                    frm.set_value('watch_name', r.message.full_name || r.message.name);
+                                }
+                            }
+                        });
+                    }
+                }
+            });
+        }
+    },
 	refresh: function(frm) {
 		// Add custom buttons based on status
 		if (frm.doc.status === "Ready") {
@@ -60,13 +99,14 @@ frappe.ui.form.on('Repair Order', {
         if (frm.doc.watch_brand && frm.doc.watch_model) {
             // Find or create Watch Master document
             frappe.call({
-                method: 'frappe.client.find',
+                method: 'frappe.client.get_list',
                 args: {
                     doctype: 'Watch Master',
                     filters: {
                         watch_brand: frm.doc.watch_brand,
                         watch_model: frm.doc.watch_model
-                    }
+                    },
+                    fields: ['name', 'full_name']
                 },
                 callback: function(r) {
                     if (r.message && r.message.length > 0) {
@@ -84,8 +124,10 @@ frappe.ui.form.on('Repair Order', {
                                 }
                             },
                             callback: function(r) {
-                                frm.set_value('watch', r.message.name);
-                                frm.set_value('watch_name', r.message.full_name || r.message.name);
+                                if (r.message) {
+                                    frm.set_value('watch', r.message.name);
+                                    frm.set_value('watch_name', r.message.full_name || r.message.name);
+                                }
                             }
                         });
                     }
