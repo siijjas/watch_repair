@@ -1,6 +1,6 @@
 # Watch Repair
 
-A Frappe application for managing watch repair operations.
+An application for managing watch repair operations.
 
 ## Features
 
